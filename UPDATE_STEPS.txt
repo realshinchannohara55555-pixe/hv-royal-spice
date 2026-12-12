@@ -1,0 +1,7 @@
+GitHub ma aa 4 files replace karo:
+  package.json            (main folder ma)
+  www/index.html
+  www/native-tools.js     (navi file)
+  www/sw.js
+Repository -> Add file -> Upload files -> aa 'update' folder ni andar no 'www' folder ane package.json drag karo -> Commit changes.
+Pachi Actions ma navi build chalse. Juni app uninstall kari navi APK install karo.

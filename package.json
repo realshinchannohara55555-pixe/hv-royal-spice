@@ -11,7 +11,9 @@
   },
   "dependencies": {
     "@capacitor/android": "^6.1.2",
-    "@capacitor/core": "^6.1.2"
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/filesystem": "^6.0.1",
+    "@capacitor/share": "^6.0.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2",
@@ -21,9 +23,21 @@
   "build": {
     "appId": "com.hvroyalspice.erp",
     "productName": "HV Royal Spice ERP",
-    "files": ["electron/**", "www/**"],
+    "files": [
+      "electron/**",
+      "www/**"
+    ],
     "icon": "www/icons/icon-512.png",
-    "win": { "target": ["nsis", "portable"] },
-    "mac": { "target": ["dmg"] }
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    }
   }
 }

@@ -44,7 +44,7 @@ input:focus,select:focus,textarea:focus{border-color:#a88a36;box-shadow:0 0 0 3p
 footer{text-align:center;color:#7b847b;font-size:10px;padding:25px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:8px;position:sticky;top:80px;z-index:4;overflow:auto}nav{display:flex;gap:5px;overflow:auto}nav button{width:auto;white-space:nowrap;font-size:11px;padding:9px}.nav-label{display:none}main{padding:13px}.header-right{display:none}}
 @media(max-width:600px){.cards{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.row3{grid-template-columns:1fr 1fr}.quick{grid-template-columns:repeat(2,1fr)}.page-title{font-size:22px}}
-@media print{header,aside,.no-print,footer{display:none!important}.layout{display:block}main{padding:0}.panel{display:none!important}#quotation.panel.active{display:block!important}.card,.panelbox{box-shadow:none}}
+@media print{header,aside,.no-print,footer{display:none!important}.layout{display:block}main{padding:0}.panel{display:none!important}.panel.active{display:block!important}#quotation .page-title,#quotation .panelbox:not(#quotePreview){display:none!important}.card,.panelbox{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -216,5 +216,8 @@ renderAll();
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="sync.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="native-tools.js"></script>
+<script src="pdf.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body></html>
