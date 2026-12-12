@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082d1b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HV Royal Spice">
+<title>H V ROYAL SPICE | Premium ERP</title>
+<style>
+:root{--g:#082d1b;--g2:#12472d;--g3:#1c6540;--gold:#d8b95d;--gold2:#f2df9d;--cream:#f7f1df;--paper:#fffdf7;--ink:#17251d;--muted:#68766c;--line:#e6dfcc;--red:#a43d32;--shadow:0 8px 24px #182b1b12}
+*{box-sizing:border-box}body{margin:0;background:#f1eee4;color:var(--ink);font:14px Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(115deg,#041b10,#0b3822 58%,#185437);color:white;padding:16px 18px;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;max-width:1400px;margin:auto}.crest{width:48px;height:48px;border:2px solid var(--gold);border-radius:15px;display:grid;place-items:center;color:var(--gold2);font:900 18px Georgia;box-shadow:inset 0 0 0 3px #ffffff12}
+h1{font:700 22px Georgia,serif;letter-spacing:1.3px;margin:0;color:#f2d77e}header p{margin:4px 0 0;color:#e7dfc9;font-size:10px;letter-spacing:2px}
+.header-right{margin-left:auto;text-align:right;font-size:11px;color:#f2dfaa}.header-right b{display:block;color:#fff;font-size:12px}
+.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:238px 1fr;min-height:calc(100vh - 82px)}
+aside{background:#092b1b;padding:16px 12px;color:#e8e2cf}.nav-label{font-size:10px;color:#c9b46c;letter-spacing:1.6px;margin:14px 10px 7px}
+nav button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;margin:3px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:#e8e5d9;font-weight:600;cursor:pointer}
+nav button:hover{background:#ffffff0c}nav button.active{background:linear-gradient(90deg,#d9bd68,#f0dda0);color:#173321;box-shadow:0 4px 12px #0002}
+main{padding:20px;min-width:0}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#927a35;font-weight:800}.page-title{font:700 25px Georgia,serif;color:var(--g);margin:3px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:10px 13px;font-weight:750;cursor:pointer}.primary{background:var(--g);color:#fff}.goldbtn{background:linear-gradient(120deg,#d8b95d,#f0dfa3);color:#20351f}.soft{background:#e9efe8;color:#1c5435}.danger{background:#fff0ed;color:var(--red);border:1px solid #efcbc5}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:70px;height:70px;border:1px solid #d8b95d55;border-radius:50%;right:-20px;top:-22px}
+.card,.panelbox{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow)}
+.metric small{display:block;color:var(--muted);font-weight:700}.metric strong{display:block;font-size:23px;color:var(--g);margin-top:6px}.metric span{font-size:11px;color:var(--muted)}
+h2{font:700 21px Georgia,serif;color:var(--g);margin:5px 0 14px}h3{font-size:14px;color:var(--g);margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+label{display:block;font-size:11px;color:#56665a;font-weight:750;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d9d2c0;border-radius:9px;background:white;color:var(--ink);font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#a88a36;box-shadow:0 0 0 3px #d8b95d22}textarea{min-height:65px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.panel{display:none}.panel.active{display:block}.muted{color:var(--muted);font-size:11px;line-height:1.5}.tag{display:inline-block;background:#eaf0e7;color:#245338;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:800}
+.tablewrap{overflow:auto;margin-top:8px}table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#f5f0e3;color:#536253;font-size:10px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0}td strong{color:var(--g)}
+.empty{text-align:center;color:var(--muted);padding:22px}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.total{font:800 26px Georgia;color:var(--g)}.pill{border-radius:30px;padding:4px 8px;background:#edf1e8;color:#285438;font-size:10px;font-weight:800}.pill.warn{background:#fff2d7;color:#765514}.pill.red{background:#ffefec;color:#963b31}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 8px}.hide{display:none!important}.search{max-width:260px}
+.record-actions{display:flex;gap:5px;white-space:nowrap}.record-actions button{border:0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:750;cursor:pointer}.edit-record{background:#e9efe8;color:#1c5435}.delete-record{background:#fff0ed;color:#a43d32}
+#recordModal{display:none;position:fixed;inset:0;background:#071b10a8;z-index:50;align-items:center;justify-content:center;padding:16px}#recordModal.open{display:flex}#recordModal .modal-card{background:var(--paper);border:1px solid var(--gold);border-radius:15px;padding:18px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 18px 60px #0005}#recordFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#recordFields label{margin:4px 0}#recordFields input{margin-top:5px}@media(max-width:500px){#recordFields{grid-template-columns:1fr}}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick button{background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:14px 9px;text-align:left;color:var(--g);font-weight:750;cursor:pointer}.quick button span{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:4px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#092d1c;color:#fff;padding:11px 17px;border-radius:30px;box-shadow:var(--shadow);display:none;z-index:20}
+footer{text-align:center;color:#7b847b;font-size:10px;padding:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:8px;position:sticky;top:80px;z-index:4;overflow:auto}nav{display:flex;gap:5px;overflow:auto}nav button{width:auto;white-space:nowrap;font-size:11px;padding:9px}.nav-label{display:none}main{padding:13px}.header-right{display:none}}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.row3{grid-template-columns:1fr 1fr}.quick{grid-template-columns:repeat(2,1fr)}.page-title{font-size:22px}}
+@media print{header,aside,.no-print,footer{display:none!important}.layout{display:block}main{padding:0}.panel{display:none!important}#quotation.panel.active{display:block!important}.card,.panelbox{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="crest">HV</div><div><h1>H V ROYAL SPICE</h1><p>PREMIUM BUSINESS MANAGEMENT SYSTEM</p></div><div class="header-right"><b>ROYAL EDITION</b>Quality • Purity • Trust</div></div></header>
+<div id="recordModal" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle"><div class="modal-card"><div class="section-head"><h2 id="recordModalTitle">Edit Record</h2><button class="btn danger" type="button" onclick="closeRecordEditor()">Close</button></div><div id="recordFields"></div><div class="form-actions"><button class="btn primary" type="button" onclick="saveRecordEdit()">Save Changes</button><button class="btn soft" type="button" onclick="closeRecordEditor()">Cancel</button></div></div></div>
+<div class="layout">
+<aside class="no-print"><div class="nav-label">MAIN WORKSPACE</div><nav id="nav">
+<button class="active" data-page="dashboard">✦ Dashboard</button>
+<button data-page="products">▦ Products & Stock</button>
+<button data-page="production">⚙ Production & Batches</button>
+<button data-page="customers">♙ Customers</button>
+<button data-page="suppliers">♧ Suppliers</button>
+<button data-page="sales">₹ Sales & Orders</button>
+<button data-page="purchases">＋ Purchases</button>
+<button data-page="expenses">◈ Expenses</button>
+<button data-page="quotation">▤ Quotation / Invoice</button>
+<button data-page="payments">⇄ Payments & Dues</button>
+<button data-page="reports">▥ Reports & Accounts</button>
+<div class="nav-label">CONTROL CENTER</div>
+<button data-page="settings">⚑ Business Settings</button>
+<button data-page="backup">☁ Backup & Data</button>
+</nav></aside>
+<main>
+<section id="dashboard" class="panel active">
+<div class="topline"><div><div class="eyebrow">OVERVIEW / CONTROL CENTER</div><div class="page-title">Business Dashboard</div><div class="muted">Your business at a glance</div></div><span class="tag">● Offline-ready</span></div>
+<div class="cards">
+<div class="card metric"><small>Recorded Sales</small><strong id="dSales">₹0</strong><span>All saved orders</span></div>
+<div class="card metric"><small>Purchases + Expenses</small><strong id="dOut">₹0</strong><span>Recorded outflow</span></div>
+<div class="card metric"><small>Estimated Net</small><strong id="dNet">₹0</strong><span>Sales less purchases & expenses</span></div>
+<div class="card metric"><small>Customer Outstanding</small><strong id="dDue">₹0</strong><span>Unpaid customer balances</span></div>
+</div>
+<div class="section-head"><h3>Quick Actions</h3><span class="muted">Fast business entry</span></div>
+<div class="quick"><button onclick="go('sales')">＋ New Sale<span>Record customer order</span></button><button onclick="go('purchases')">＋ New Purchase<span>Add stock inward</span></button><button onclick="go('quotation')">▤ Create Quotation<span>Print or save PDF</span></button><button onclick="go('production')">⚙ Production Batch<span>Record manufacturing</span></button></div>
+<div class="grid2"><div class="panelbox"><h3>Low Stock Alerts</h3><div id="lowStock" class="muted">Add products and set reorder levels.</div></div><div class="panelbox"><h3>Business Snapshot</h3><div id="snapshot" class="muted"></div></div></div>
+<div class="panelbox" style="margin-top:13px"><h3>Recent Activity</h3><div id="recent"></div></div>
+<p class="muted">Important: Figures are based only on entries you save here. Estimated net is not audited profit, bank balance, or tax calculation.</p>
+</section>
+
+<section id="products" class="panel"><div class="topline"><div><div class="eyebrow">INVENTORY CONTROL</div><div class="page-title">Products & Stock</div></div></div>
+<div class="panelbox"><h3>Product Master</h3><div class="row3"><div><label>Product name *</label><input id="prName" placeholder="Garlic Powder"></div><div><label>Category</label><select id="prCat"><option>Finished Product</option><option>Raw Material</option><option>Packaging Material</option><option>Other</option></select></div><div><label>Unit</label><select id="prUnit"><option>KG</option><option>Gram</option><option>Packet</option><option>Jar</option><option>Piece</option></select></div></div><div class="row3"><div><label>Opening stock</label><input id="prStock" type="number" min="0" step="0.001" value="0"></div><div><label>Purchase cost / unit ₹</label><input id="prCost" type="number" min="0" step=".01" value="0"></div><div><label>Reorder alert at</label><input id="prReorder" type="number" min="0" step=".001" value="0"></div></div><button class="btn primary" onclick="addProduct()">Save Product</button></div>
+<div class="panelbox" style="margin-top:12px"><div class="section-head"><h3>Stock Register</h3><input class="search" id="productSearch" placeholder="Search product..." oninput="renderProducts()"></div><div id="productTable"></div></div></section>
+
+<section id="production" class="panel"><div class="topline"><div><div class="eyebrow">MANUFACTURING</div><div class="page-title">Production & Batch Register</div></div></div>
+<div class="panelbox"><h3>Record Production Batch</h3><div class="row3"><div><label>Batch number</label><input id="batchNo" placeholder="HV-B001"></div><div><label>Date</label><input id="batchDate" type="date"></div><div><label>Finished product</label><select id="batchProduct"></select></div></div><div class="row3"><div><label>Raw material used (description)</label><input id="batchInput" placeholder="Raw garlic / onion"></div><div><label>Input quantity (KG)</label><input id="batchIn" type="number" min="0" step=".001"></div><div><label>Output quantity</label><input id="batchOut" type="number" min=".001" step=".001"></div></div><div class="row"><div><label>Other batch cost ₹</label><input id="batchCost" type="number" min="0" step=".01" value="0"></div><div><label>Notes</label><input id="batchNote" placeholder="Drying, grinding, packing notes"></div></div><button class="btn primary" onclick="addBatch()">Save Batch & Add Finished Stock</button><p class="muted">This records input/output and adds finished stock. Raw material stock is not deducted automatically unless you track it as a product and record a separate stock adjustment.</p></div>
+<div class="panelbox" style="margin-top:12px"><h3>Batch History</h3><div id="batchTable"></div></div></section>
+
+<section id="customers" class="panel"><div class="page-title">Customer Management</div><div class="panelbox"><div class="row3"><div><label>Customer / Firm name *</label><input id="cuName"></div><div><label>Phone</label><input id="cuPhone" inputmode="tel"></div><div><label>Email</label><input id="cuEmail" type="email"></div></div><div class="row"><div><label>GSTIN (optional)</label><input id="cuGst"></div><div><label>City / State</label><input id="cuCity" placeholder="Jamnagar, Gujarat"></div></div><label>Full address</label><textarea id="cuAddress"></textarea><button class="btn primary" onclick="addParty('customer')">Save Customer</button></div><div class="panelbox" style="margin-top:12px"><div id="customerTable"></div></div></section>
+
+<section id="suppliers" class="panel"><div class="page-title">Supplier Management</div><div class="panelbox"><div class="row3"><div><label>Supplier / Firm name *</label><input id="suName"></div><div><label>Phone</label><input id="suPhone"></div><div><label>Email</label><input id="suEmail"></div></div><div class="row"><div><label>GSTIN (optional)</label><input id="suGst"></div><div><label>City / State</label><input id="suCity"></div></div><label>Address</label><textarea id="suAddress"></textarea><button class="btn primary" onclick="addParty('supplier')">Save Supplier</button></div><div class="panelbox" style="margin-top:12px"><div id="supplierTable"></div></div></section>
+
+<section id="sales" class="panel"><div class="page-title">Sales & Order Management</div><div class="panelbox"><div class="row3"><div><label>Order / Invoice No.</label><input id="saNo" placeholder="HV-S001"></div><div><label>Date</label><input id="saDate" type="date"></div><div><label>Customer</label><select id="saCustomer"></select></div></div><div class="row3"><div><label>Product</label><select id="saProduct"></select></div><div><label>Quantity</label><input id="saQty" type="number" min=".001" step=".001"></div><div><label>Rate / unit ₹</label><input id="saRate" type="number" min="0" step=".01"></div></div><div class="row3"><div><label>Delivery / extra ₹</label><input id="saExtra" type="number" min="0" step=".01" value="0"></div><div><label>Amount received ₹</label><input id="saPaid" type="number" min="0" step=".01" value="0"></div><div><label>Order status</label><select id="saStatus"><option>Confirmed</option><option>Pending</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select></div></div><button class="btn primary" onclick="addSale()">Save Sales Order</button><p class="muted">Confirmed / dispatched / delivered orders reduce stock. Pending and cancelled orders do not.</p></div><div class="panelbox" style="margin-top:12px"><div id="salesTable"></div></div></section>
+
+<section id="purchases" class="panel"><div class="page-title">Purchase & Stock Inward</div><div class="panelbox"><div class="row3"><div><label>Purchase No.</label><input id="puNo" placeholder="HV-P001"></div><div><label>Date</label><input id="puDate" type="date"></div><div><label>Supplier</label><select id="puSupplier"></select></div></div><div class="row3"><div><label>Product / Material</label><select id="puProduct"></select></div><div><label>Quantity received</label><input id="puQty" type="number" min=".001" step=".001"></div><div><label>Rate / unit ₹</label><input id="puRate" type="number" min="0" step=".01"></div></div><div class="row"><div><label>Amount paid ₹</label><input id="puPaid" type="number" min="0" step=".01" value="0"></div><div><label>Notes</label><input id="puNote"></div></div><button class="btn primary" onclick="addPurchase()">Save Purchase & Add Stock</button></div><div class="panelbox" style="margin-top:12px"><div id="purchaseTable"></div></div></section>
+
+<section id="expenses" class="panel"><div class="page-title">Expense Management</div><div class="panelbox"><div class="row3"><div><label>Expense category</label><select id="exCat"><option>Packaging</option><option>Transport</option><option>Electricity</option><option>Labour</option><option>Marketing</option><option>Rent</option><option>Equipment</option><option>Other</option></select></div><div><label>Date</label><input id="exDate" type="date"></div><div><label>Amount ₹</label><input id="exAmount" type="number" min=".01" step=".01"></div></div><label>Description / paid to</label><input id="exNote"><button class="btn primary" onclick="addExpense()">Save Expense</button></div><div class="panelbox" style="margin-top:12px"><div id="expenseTable"></div></div></section>
+
+<section id="quotation" class="panel"><div class="page-title">Quotation & Invoice Studio</div><div class="panelbox"><div class="row3"><div><label>Document type</label><select id="qType"><option>PRICE QUOTATION</option><option>PROFORMA INVOICE</option><option>SALES INVOICE (DRAFT)</option></select></div><div><label>Quotation / Invoice No.</label><input id="qNo" value="HVRS-001"></div><div><label>Date</label><input id="qDate" type="date"></div></div><div class="row"><div><label>Customer name</label><input id="qCustomer" placeholder="Raj"></div><div><label>City</label><input id="qCity" placeholder="Junagadh"></div></div><div class="row3"><div><label>Product</label><input id="qProduct" value="Garlic Powder"></div><div><label>Quantity (KG)</label><input id="qQty" type="number" min=".001" step=".001" value="5"></div><div><label>Rate / KG ₹</label><input id="qRate" type="number" min="0" step=".01" value="80"></div></div><div class="row"><div><label>Delivery charge ₹</label><input id="qDelivery" type="number" min="0" step=".01" value="50"></div><div><label>GST rate (confirm applicability)</label><select id="qGst"><option value="0">0% / Not added</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option></select></div></div><button class="btn primary no-print" onclick="previewQuote()">Generate Premium Preview</button></div><div id="quotePreview" class="panelbox" style="display:none;margin-top:12px"></div><button class="btn goldbtn no-print" style="margin-top:10px" onclick="printQuote()">Print / Save as PDF</button><p class="muted">For a legally compliant tax invoice, verify GST registration, HSN, tax rate and mandatory particulars with a qualified tax professional. This tool does not determine tax applicability.</p></section>
+
+<section id="payments" class="panel"><div class="page-title">Payments & Outstanding</div><div class="grid2"><div class="panelbox"><h3>Customer Outstanding</h3><div id="customerDues"></div></div><div class="panelbox"><h3>Supplier Outstanding</h3><div id="supplierDues"></div></div></div><div class="panelbox" style="margin-top:12px"><h3>Payment Register</h3><div class="row3"><div><label>Payment type</label><select id="payType"><option>Customer Receipt</option><option>Supplier Payment</option><option>Other Income</option></select></div><div><label>Party / details</label><input id="payParty"></div><div><label>Date</label><input id="payDate" type="date"></div></div><div class="row"><div><label>Amount ₹</label><input id="payAmount" type="number" min=".01" step=".01"></div><div><label>Mode</label><select id="payMode"><option>Cash</option><option>Bank Transfer</option><option>UPI</option><option>Cheque</option><option>Other</option></select></div></div><button class="btn primary" onclick="addPayment()">Save Payment Entry</button><div id="paymentTable" style="margin-top:12px"></div><p class="muted">Payment entries are separate records; they do not automatically reconcile or edit old invoices.</p></div></section>
+
+<section id="reports" class="panel"><div class="page-title">Reports & Accounts</div><div class="panelbox"><div class="row"><div><label>From date</label><input id="rFrom" type="date"></div><div><label>To date</label><input id="rTo" type="date"></div></div><button class="btn primary" onclick="renderReports()">Apply Date Filter</button><div id="reportContent" style="margin-top:15px"></div><button class="btn goldbtn no-print" onclick="window.print()">Print Report</button></div></section>
+
+<section id="settings" class="panel"><div class="page-title">Business Settings</div><div class="panelbox"><h3>Business Profile</h3><div class="row"><div><label>Business name</label><input id="setName" value="H V ROYAL SPICE"></div><div><label>Tagline</label><input id="setTag" value="Quality • Purity • Trust"></div></div><div class="row"><div><label>Phone</label><input id="setPhone"></div><div><label>Email</label><input id="setEmail"></div></div><label>Business address</label><textarea id="setAddress" placeholder="Jamnagar, Gujarat"></textarea><div class="row3"><div><label>GSTIN (if registered)</label><input id="setGst"></div><div><label>FSSAI Licence No. (if obtained)</label><input id="setFssai"></div><div><label>Default currency</label><input value="INR (₹)" disabled></div></div><button class="btn primary" onclick="saveSettings()">Save Business Profile</button><p class="muted">Do not enter a licence or registration number until it has actually been issued to your business.</p></div><div class="panelbox" style="margin-top:12px"><h3>Automation & Controls</h3><ul class="muted"><li>Automatic sales totals, dues and stock movement when records are saved.</li><li>Low-stock alerts based on each product's reorder level.</li><li>Automatic quotation arithmetic and printable PDF layout.</li><li>Searchable product register and date-filtered reports.</li><li>Local browser storage and manual backup/restore.</li></ul></div></section>
+
+<section id="backup" class="panel"><div class="page-title">Backup & Data Security</div><div class="panelbox"><h3>Protect Your Business Records</h3><p class="muted">Your data is saved in the cloud and automatically synced to every phone and computer where you are logged in (a copy is also kept on this device). Still, download a backup regularly and keep it in a safe place.</p><div class="actions"><button class="btn primary" onclick="exportData()">↓ Download Full Backup</button><label class="btn goldbtn" style="cursor:pointer">↑ Restore Backup<input id="restoreFile" type="file" accept="application/json" style="display:none" onchange="restoreData(event)"></label><button class="btn soft" onclick="exportCSV()">Export Sales CSV</button></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>Data Reset</h3><p class="muted">Only use this if you intentionally want to erase records from this browser. Download a backup first.</p><button class="btn danger" onclick="clearData()">Delete All Local Records</button></div></section>
+<footer>H V ROYAL SPICE • Royal Edition ERP • Keep regular backups • Verify tax & food compliance separately</footer>
+</main></div><div id="toast"></div>
+<script>
+const KEY='hvrs_royal_erp_v2',blank={products:[],customers:[],suppliers:[],sales:[],purchases:[],expenses:[],batches:[],payments:[],settings:{}};
+let db;try{db={...blank,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){db={...blank}}
+const $=id=>document.getElementById(id),fmt=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),today=new Date().toISOString().slice(0,10);
+['saDate','puDate','exDate','batchDate','qDate','payDate','rTo'].forEach(id=>{if($(id))$(id).value=today});
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll();toast('Saved successfully')}
+function go(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+function val(id){return $(id).value.trim()}function num(id){return Number($(id).value||0)}
+function addProduct(){let name=val('prName'),stock=num('prStock'),cost=num('prCost'),reorder=num('prReorder');if(!name||stock<0||cost<0||reorder<0)return alert('Please enter valid product details');db.products.push({id:Date.now(),name,cat:val('prCat'),unit:val('prUnit'),stock,cost,reorder});['prName','prStock','prCost','prReorder'].forEach(x=>$(x).value='');persist()}
+function addParty(type){let pre=type==='customer'?'cu':'su',name=val(pre+'Name');if(!name)return alert('Enter party name');let o={id:Date.now(),name,phone:val(pre+'Phone'),email:val(pre+'Email'),gst:val(pre+'Gst'),city:val(pre+'City'),address:val(pre+'Address')};db[type==='customer'?'customers':'suppliers'].push(o);['Name','Phone','Email','Gst','City','Address'].forEach(x=>$(pre+x).value='');persist()}
+function addSale(){let p=db.products.find(x=>x.id==val('saProduct')),qty=num('saQty'),rate=num('saRate'),extra=num('saExtra'),paid=num('saPaid'),status=val('saStatus');if(!p||qty<=0||rate<0||extra<0||paid<0)return alert('Enter valid sale details');if(status!=='Pending'&&status!=='Cancelled'&&p.stock<qty)return alert('Insufficient stock. Available: '+p.stock+' '+p.unit);let total=qty*rate+extra;if(paid>total)return alert('Received amount exceeds total');if(!['Pending','Cancelled'].includes(status))p.stock-=qty;db.sales.unshift({id:Date.now(),no:val('saNo'),date:val('saDate'),customer:db.customers.find(x=>x.id==val('saCustomer'))?.name||'Walk-in',product:p.name,qty,unit:p.unit,rate,extra,total,paid,due:total-paid,status});persist();['saNo','saQty','saRate'].forEach(x=>$(x).value='');$('saExtra').value='0';$('saPaid').value='0'}
+function addPurchase(){let p=db.products.find(x=>x.id==val('puProduct')),qty=num('puQty'),rate=num('puRate'),paid=num('puPaid');if(!p||qty<=0||rate<0||paid<0)return alert('Enter valid purchase details');let total=qty*rate;if(paid>total)return alert('Paid amount exceeds purchase total');p.stock+=qty;p.cost=rate;db.purchases.unshift({id:Date.now(),no:val('puNo'),date:val('puDate'),supplier:db.suppliers.find(x=>x.id==val('puSupplier'))?.name||'Unspecified',product:p.name,qty,unit:p.unit,rate,total,paid,due:total-paid,note:val('puNote')});persist();['puNo','puQty','puRate','puNote'].forEach(x=>$(x).value='');$('puPaid').value='0'}
+function addExpense(){let amount=num('exAmount');if(amount<=0)return alert('Enter amount');db.expenses.unshift({id:Date.now(),date:val('exDate'),category:val('exCat'),amount,note:val('exNote')});$('exAmount').value=$('exNote').value='';persist()}
+function addBatch(){let p=db.products.find(x=>x.id==val('batchProduct')),out=num('batchOut');if(!p||out<=0)return alert('Select finished product and enter output quantity');p.stock+=out;db.batches.unshift({id:Date.now(),no:val('batchNo'),date:val('batchDate'),product:p.name,input:val('batchInput'),inQty:num('batchIn'),outQty:out,unit:p.unit,cost:num('batchCost'),note:val('batchNote')});persist();['batchNo','batchInput','batchIn','batchOut','batchCost','batchNote'].forEach(x=>$(x).value='')}
+function addPayment(){let amount=num('payAmount');if(amount<=0||!val('payParty'))return alert('Enter party/details and amount');db.payments.unshift({id:Date.now(),date:val('payDate'),type:val('payType'),party:val('payParty'),amount,mode:val('payMode')});persist();$('payParty').value=$('payAmount').value=''}
+function addRowTable(headers,rows){if(!rows.length)return '<div class="empty">No records added yet.</div>';return '<div class="tablewrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+let editingRecord=null;
+const recordLabels={products:'Product',customers:'Customer',suppliers:'Supplier',sales:'Sales Order',purchases:'Purchase',expenses:'Expense',batches:'Production Batch',payments:'Payment'};
+function actionCell(type,id){return `<div class="record-actions"><button class="edit-record" onclick="editRecord('${type}',${Number(id)})">✎ Edit</button><button class="delete-record" onclick="deleteRecord('${type}',${Number(id)})">✕ Delete</button></div>`}
+function addActionTable(type,headers,records,rowFn){if(!records.length)return '<div class="empty">No records added yet.</div>';return addRowTable([...headers,'Actions'],records.map(x=>[...rowFn(x),actionCell(type,x.id)]))}
+function editRecord(type,id){
+ const arr=db[type],record=arr&&arr.find(x=>x.id===id);if(!record)return alert('Record not found');
+ editingRecord={type,id,original:{...record}};
+ const fields=$('recordFields');fields.innerHTML='';
+ Object.entries(record).filter(([k])=>k!=='id').forEach(([key,value])=>{
+   const wrap=document.createElement('div'),label=document.createElement('label'),input=document.createElement('input');
+   label.textContent=key.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());
+   input.dataset.key=key;input.value=value??'';
+   if(typeof value==='number'){input.type='number';input.step=Number.isInteger(value)?'1':'0.001'}
+   else if(/date/i.test(key)){input.type='date'}
+   else input.type='text';
+   wrap.append(label,input);fields.append(wrap);
+ });
+ $('recordModalTitle').textContent='Edit '+(recordLabels[type]||'Record');
+ $('recordModal').classList.add('open');
+}
+function closeRecordEditor(){ $('recordModal').classList.remove('open');editingRecord=null }
+function stockEffect(type,record,sign){
+ if(!record)return;
+ if(type==='sales'&&!['Pending','Cancelled'].includes(record.status)){let p=db.products.find(x=>x.name===record.product);if(p)p.stock+=sign*Number(record.qty||0)}
+ if(type==='purchases'){let p=db.products.find(x=>x.name===record.product);if(p)p.stock+=sign*Number(record.qty||0)}
+ if(type==='batches'){let p=db.products.find(x=>x.name===record.product);if(p)p.stock+=sign*Number(record.outQty||0)}
+}
+function saveRecordEdit(){
+ if(!editingRecord)return;
+ const {type,id,original}=editingRecord,record=db[type].find(x=>x.id===id);if(!record)return;
+ const updated={...record};
+ $('recordFields').querySelectorAll('input').forEach(input=>{
+   const old=original[input.dataset.key];updated[input.dataset.key]=typeof old==='number'?Number(input.value||0):input.value;
+ });
+ if((type==='products'||type==='customers'||type==='suppliers')&&!String(updated.name||'').trim())return alert('Name cannot be empty');
+ if(['sales','purchases'].includes(type)&&(updated.qty<=0||updated.rate<0))return alert('Quantity and rate are not valid');
+ if(type==='expenses'&&updated.amount<=0)return alert('Amount must be greater than zero');
+ if(type==='batches'&&updated.outQty<=0)return alert('Output quantity must be greater than zero');
+ // Reverse the old stock movement, then apply the edited movement.
+ stockEffect(type,original,-1);
+ Object.assign(record,updated);
+ stockEffect(type,record,1);
+ closeRecordEditor();persist();toast('Record updated successfully');
+}
+function deleteRecord(type,id){
+ const arr=db[type],index=arr&&arr.findIndex(x=>x.id===id);if(index===-1||index===undefined)return;
+ const record=arr[index],label=recordLabels[type]||'record';
+ if(!confirm(`Delete this ${label.toLowerCase()} permanently? Stock will be adjusted where applicable.`))return;
+ stockEffect(type,record,-1);arr.splice(index,1);persist();toast(label+' deleted');
+}
+
+function renderProducts(){let q=val('productSearch').toLowerCase(),ps=db.products.filter(p=>p.name.toLowerCase().includes(q));$('productTable').innerHTML=addActionTable('products',['Product','Category','Unit','Available stock','Cost/unit','Reorder at','Status'],ps,p=>[p.name,p.cat,p.unit,p.stock,fmt(p.cost),p.reorder,p.stock<=p.reorder&&p.reorder>0?'<span class="pill red">Low stock</span>':'<span class="pill">In stock</span>'])}
+function fillSelect(id,arr,placeholder){let old=$(id).value;$(id).innerHTML='<option value="">'+placeholder+'</option>'+arr.map(x=>`<option value="${x.id}">${x.name}</option>`).join('');if(arr.some(x=>String(x.id)===old))$(id).value=old}
+function renderAll(){
+renderProducts();fillSelect('saProduct',db.products,'Choose product');fillSelect('puProduct',db.products,'Choose product');fillSelect('batchProduct',db.products,'Choose finished product');fillSelect('saCustomer',db.customers,'Walk-in customer');fillSelect('puSupplier',db.suppliers,'Choose supplier');
+$('customerTable').innerHTML=addActionTable('customers',['Name','Phone','Email','GSTIN','City','Address'],db.customers,x=>[x.name,x.phone||'—',x.email||'—',x.gst||'—',x.city||'—',x.address||'—']);
+$('supplierTable').innerHTML=addActionTable('suppliers',['Name','Phone','Email','GSTIN','City','Address'],db.suppliers,x=>[x.name,x.phone||'—',x.email||'—',x.gst||'—',x.city||'—',x.address||'—']);
+$('salesTable').innerHTML=addActionTable('sales',['Date','Order No.','Customer','Product','Qty','Total','Received','Due','Status'],db.sales,x=>[x.date,x.no||'—',x.customer,x.product,x.qty+' '+x.unit,fmt(x.total),fmt(x.paid),fmt(x.due),x.status]);
+$('purchaseTable').innerHTML=addActionTable('purchases',['Date','Purchase No.','Supplier','Product','Qty','Total','Paid','Due'],db.purchases,x=>[x.date,x.no||'—',x.supplier,x.product,x.qty+' '+x.unit,fmt(x.total),fmt(x.paid),fmt(x.due)]);
+$('expenseTable').innerHTML=addActionTable('expenses',['Date','Category','Description','Amount'],db.expenses,x=>[x.date,x.category,x.note||'—',fmt(x.amount)]);
+$('batchTable').innerHTML=addActionTable('batches',['Date','Batch No.','Product','Input','Output','Other Cost','Notes'],db.batches,x=>[x.date,x.no||'—',x.product,(x.input||'—')+' '+(x.inQty||''),x.outQty+' '+x.unit,fmt(x.cost),x.note||'—']);
+$('paymentTable').innerHTML=addActionTable('payments',['Date','Type','Party','Mode','Amount'],db.payments,x=>[x.date,x.type,x.party,x.mode,fmt(x.amount)]);
+let sales=db.sales.reduce((a,x)=>a+x.total,0),buy=db.purchases.reduce((a,x)=>a+x.total,0),exp=db.expenses.reduce((a,x)=>a+x.amount,0),due=db.sales.reduce((a,x)=>a+x.due,0);
+$('dSales').textContent=fmt(sales);$('dOut').textContent=fmt(buy+exp);$('dNet').textContent=fmt(sales-buy-exp);$('dDue').textContent=fmt(due);
+let low=db.products.filter(p=>p.reorder>0&&p.stock<=p.reorder);$('lowStock').innerHTML=low.length?low.map(p=>`<p><b>${p.name}</b> — ${p.stock} ${p.unit} remaining</p>`).join(''):'No low-stock alerts. Set reorder levels in Product Master.';
+$('snapshot').innerHTML=`Products: <b>${db.products.length}</b><br>Customers: <b>${db.customers.length}</b><br>Suppliers: <b>${db.suppliers.length}</b><br>Production batches: <b>${db.batches.length}</b><br>Supplier dues: <b>${fmt(db.purchases.reduce((a,x)=>a+x.due,0))}</b>`;
+let acts=[...db.sales.map(x=>[x.date,'Sale: '+x.product,x.total]),...db.purchases.map(x=>[x.date,'Purchase: '+x.product,-x.total]),...db.expenses.map(x=>[x.date,'Expense: '+x.category,-x.amount])].sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7);$('recent').innerHTML=addRowTable(['Date','Activity','Amount'],acts.map(x=>[x[0],x[1],fmt(x[2])]));
+$('customerDues').innerHTML=addRowTable(['Customer','Outstanding'],Object.values(db.sales.reduce((a,x)=>{a[x.customer]=(a[x.customer]||0)+x.due;return a},{})).length?Object.entries(db.sales.reduce((a,x)=>{a[x.customer]=(a[x.customer]||0)+x.due;return a},{})).map(x=>[x[0],fmt(x[1])]):[]);
+$('supplierDues').innerHTML=addRowTable(['Supplier','Outstanding'],Object.entries(db.purchases.reduce((a,x)=>{a[x.supplier]=(a[x.supplier]||0)+x.due;return a},{})).map(x=>[x[0],fmt(x[1])]));
+renderReports();
+}
+function previewQuote(){let qty=Number($('qQty').value),rate=Number($('qRate').value),del=Number($('qDelivery').value),gst=Number($('qGst').value);if(qty<=0||rate<0||del<0)return alert('Check quotation details');let base=qty*rate,tax=base*gst/100,total=base+del+tax;$('quotePreview').style.display='block';$('quotePreview').innerHTML=`<div id="printArea" style="background:#fffdf7;border:2px solid #d8b95d;padding:22px;color:#17251d"><div style="background:#082d1b;color:#f2d77e;padding:18px"><div style="font:700 26px Georgia">♛ H V ROYAL SPICE</div><div style="color:white;letter-spacing:2px;font-size:10px">FOOD PRODUCTS • PURITY • TRUST</div><div style="margin-top:7px;font-style:italic">Pure Taste. Natural Goodness.</div></div><h2 style="text-align:center;margin:20px 0">${val('qType')}</h2><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><p><b>Customer:</b> ${val('qCustomer')}<br><b>Location:</b> ${val('qCity')}</p><p><b>Document No.:</b> ${val('qNo')}<br><b>Date:</b> ${val('qDate')}</p></div><table style="min-width:0"><tr><th>Product</th><th>Quantity</th><th>Rate</th><th>Amount</th></tr><tr><td>${val('qProduct')}</td><td>${qty} KG</td><td>${fmt(rate)}/KG</td><td>${fmt(base)}</td></tr></table><div style="margin-left:auto;max-width:330px;line-height:2;margin-top:15px">Product Amount: ${fmt(base)}<br>Delivery Charges: ${fmt(del)}<br>GST (${gst}%): ${fmt(tax)}<hr> <b style="font-size:22px;color:#0a3822">Grand Total: ${fmt(total)}</b></div><p><b>Amount in words:</b> ${numberWords(Math.round(total))} Rupees Only</p><p style="font-size:12px">Payment & delivery terms: As mutually agreed • Validity: 7 days</p><div style="background:#082d1b;color:#f2d77e;text-align:center;padding:14px;font:italic 20px Georgia">Thank You for Choosing H V ROYAL SPICE</div></div>`}
+function numberWords(n){if(n===0)return'Zero';let u=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];function w(x){if(x<20)return u[x];if(x<100)return t[Math.floor(x/10)]+(x%10?' '+u[x%10]:'');if(x<1000)return u[Math.floor(x/100)]+' Hundred'+(x%100?' '+w(x%100):'');return w(Math.floor(x/1000))+' Thousand'+(x%1000?' '+w(x%1000):'')}return w(n)}
+function printQuote(){if($('quotePreview').style.display==='none')previewQuote();window.print()}
+function renderReports(){let from=val('rFrom'),to=val('rTo'),filter=x=>(!from||x.date>=from)&&(!to||x.date<=to),s=db.sales.filter(filter),p=db.purchases.filter(filter),e=db.expenses.filter(filter),sum=(a,k)=>a.reduce((n,x)=>n+x[k],0),sv=sum(s,'total'),pv=sum(p,'total'),ev=sum(e,'amount');$('reportContent').innerHTML=`<div class="cards"><div class="card metric"><small>Sales</small><strong>${fmt(sv)}</strong></div><div class="card metric"><small>Purchases</small><strong>${fmt(pv)}</strong></div><div class="card metric"><small>Expenses</small><strong>${fmt(ev)}</strong></div><div class="card metric"><small>Estimated Net</small><strong>${fmt(sv-pv-ev)}</strong></div></div><p>Customer dues: <b>${fmt(s.reduce((a,x)=>a+x.due,0))}</b> • Supplier dues: <b>${fmt(p.reduce((a,x)=>a+x.due,0))}</b></p><h3>Sales Detail</h3>${addRowTable(['Date','Customer','Product','Total','Due'],s.map(x=>[x.date,x.customer,x.product,fmt(x.total),fmt(x.due)]))}`}
+function saveSettings(){db.settings={name:val('setName'),tag:val('setTag'),phone:val('setPhone'),email:val('setEmail'),address:val('setAddress'),gst:val('setGst'),fssai:val('setFssai')};persist()}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='HV-Royal-Spice-ERP-Backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.products||!d.sales)throw Error();db={...blank,...d};persist();toast('Backup restored')}catch(_){alert('Invalid backup file')}};r.readAsText(f)}
+function exportCSV(){let rows=[['Date','Order','Customer','Product','Qty','Rate','Total','Paid','Due','Status'],...db.sales.map(x=>[x.date,x.no,x.customer,x.product,x.qty,x.rate,x.total,x.paid,x.due,x.status])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='HVRS-Sales.csv';a.click();URL.revokeObjectURL(a.href)}
+function clearData(){if(confirm('All local business records will be erased. Download a backup first. Continue?')){db={...blank};persist()}}
+renderAll();
+</script><script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="sync.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body></html>
