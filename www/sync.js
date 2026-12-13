@@ -64,11 +64,15 @@
       .catch(() => setBadge('⚠ Sync error'));
   }
 
+  let seedT;
+  const afterSync = () => { clearTimeout(seedT); seedT = setTimeout(() => window.hvSeedDefaults && window.hvSeedDefaults(), 1500); };
+
   function startSync() {
     stopSync();
     setBadge('☁ Syncing…');
     KEYS.forEach(k => {
       unsubs.push(ref(k).onSnapshot(snap => {
+        afterSync();
         if (!snap.exists) {
           if (!snap.metadata.fromCache) {
             const hasLocal = Array.isArray(db[k]) ? db[k].length > 0 : Object.keys(db[k] || {}).length > 0;
