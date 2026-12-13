@@ -44,7 +44,7 @@ input:focus,select:focus,textarea:focus{border-color:#a88a36;box-shadow:0 0 0 3p
 footer{text-align:center;color:#7b847b;font-size:10px;padding:25px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:8px;position:sticky;top:80px;z-index:4;overflow:auto}nav{display:flex;gap:5px;overflow:auto}nav button{width:auto;white-space:nowrap;font-size:11px;padding:9px}.nav-label{display:none}main{padding:13px}.header-right{display:none}}
 @media(max-width:600px){.cards{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.row3{grid-template-columns:1fr 1fr}.quick{grid-template-columns:repeat(2,1fr)}.page-title{font-size:22px}}
-@media print{header,aside,.no-print,footer{display:none!important}.layout{display:block}main{padding:0}.panel{display:none!important}.panel.active{display:block!important}#quotation .page-title,#quotation .panelbox:not(#quotePreview){display:none!important}.card,.panelbox{box-shadow:none}}
+@media print{header,aside,.no-print,footer{display:none!important}.layout{display:block}main{padding:0}.panel{display:none!important}.panel.active{display:block!important}#quotation .page-title,#quotation .panelbox:not(#quotePreview){display:none!important}#billing .topline,#billing .page-title,#billing .panelbox:not(#billPreview){display:none!important}.card,.panelbox{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -57,6 +57,7 @@ footer{text-align:center;color:#7b847b;font-size:10px;padding:25px}
 <button data-page="production">⚙ Production & Batches</button>
 <button data-page="customers">♙ Customers</button>
 <button data-page="suppliers">♧ Suppliers</button>
+<button data-page="billing">🧾 Billing</button>
 <button data-page="sales">₹ Sales & Orders</button>
 <button data-page="purchases">＋ Purchases</button>
 <button data-page="expenses">◈ Expenses</button>
@@ -95,6 +96,20 @@ footer{text-align:center;color:#7b847b;font-size:10px;padding:25px}
 
 <section id="suppliers" class="panel"><div class="page-title">Supplier Management</div><div class="panelbox"><div class="row3"><div><label>Supplier / Firm name *</label><input id="suName"></div><div><label>Phone</label><input id="suPhone"></div><div><label>Email</label><input id="suEmail"></div></div><div class="row"><div><label>GSTIN (optional)</label><input id="suGst"></div><div><label>City / State</label><input id="suCity"></div></div><label>Address</label><textarea id="suAddress"></textarea><button class="btn primary" onclick="addParty('supplier')">Save Supplier</button></div><div class="panelbox" style="margin-top:12px"><div id="supplierTable"></div></div></section>
 
+<section id="billing" class="panel"><div class="topline"><div><div class="eyebrow">QUICK BILLING</div><div class="page-title">Billing</div></div></div>
+<div class="panelbox"><h3>New Bill</h3>
+<div class="row3"><div><label>Bill No.</label><input id="bNo"></div><div><label>Date</label><input id="bDate" type="date"></div><div><label>Customer</label><select id="bCustomer"></select></div></div>
+<div class="row3"><div><label>Payment mode</label><select id="bMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option><option>Credit (Due)</option></select></div><div><label>GST %</label><select id="bGst" onchange="renderBilling()"><option value="0">0%</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option></select></div><div><label>Discount ₹</label><input id="bDiscount" type="number" min="0" step=".01" oninput="renderBilling()"></div></div>
+<h3 style="margin-top:14px">Add item</h3>
+<div class="row3"><div><label>Product</label><select id="bProduct" onchange="billProductChanged()"></select></div><div><label>Quantity</label><input id="bQty" type="number" min=".001" step=".001"></div><div><label>Rate / unit ₹</label><input id="bRate" type="number" min="0" step=".01"></div></div>
+<button class="btn soft" style="margin:8px 0" onclick="billAddItem()">＋ Add item</button>
+<div id="billCart"></div><div id="billTotals"></div>
+<div class="row3" style="margin-top:12px"><div><label>Delivery / extra ₹</label><input id="bDelivery" type="number" min="0" step=".01" oninput="renderBilling()"></div><div><label>Amount received ₹</label><input id="bPaid" type="number" min="0" step=".01" placeholder="Khali = full payment"></div><div><label>Note (optional)</label><input id="bNote"></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" onclick="billSave()">Save Bill</button><button class="btn soft" onclick="billClear()">Clear</button></div>
+<p class="muted">Bill save thata stock ghatse ane Sales / Dues / Reports ma entry aavi jase. "Credit (Due)" ma received khali rakho to puru baki gaṇase.</p></div>
+<div class="panelbox" id="billPreview" style="display:none;margin-top:12px"></div>
+<div class="panelbox" style="margin-top:12px"><div class="section-head"><h3>Bill Register</h3><input class="search" id="billSearch" placeholder="Search bill / customer..." oninput="renderBilling()"></div><div id="billTable"></div></div></section>
+
 <section id="sales" class="panel"><div class="page-title">Sales & Order Management</div><div class="panelbox"><div class="row3"><div><label>Order / Invoice No.</label><input id="saNo" placeholder="HV-S001"></div><div><label>Date</label><input id="saDate" type="date"></div><div><label>Customer</label><select id="saCustomer"></select></div></div><div class="row3"><div><label>Product</label><select id="saProduct"></select></div><div><label>Quantity</label><input id="saQty" type="number" min=".001" step=".001"></div><div><label>Rate / unit ₹</label><input id="saRate" type="number" min="0" step=".01"></div></div><div class="row3"><div><label>Delivery / extra ₹</label><input id="saExtra" type="number" min="0" step=".01" value="0"></div><div><label>Amount received ₹</label><input id="saPaid" type="number" min="0" step=".01" value="0"></div><div><label>Order status</label><select id="saStatus"><option>Confirmed</option><option>Pending</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select></div></div><button class="btn primary" onclick="addSale()">Save Sales Order</button><p class="muted">Confirmed / dispatched / delivered orders reduce stock. Pending and cancelled orders do not.</p></div><div class="panelbox" style="margin-top:12px"><div id="salesTable"></div></div></section>
 
 <section id="purchases" class="panel"><div class="page-title">Purchase & Stock Inward</div><div class="panelbox"><div class="row3"><div><label>Purchase No.</label><input id="puNo" placeholder="HV-P001"></div><div><label>Date</label><input id="puDate" type="date"></div><div><label>Supplier</label><select id="puSupplier"></select></div></div><div class="row3"><div><label>Product / Material</label><select id="puProduct"></select></div><div><label>Quantity received</label><input id="puQty" type="number" min=".001" step=".001"></div><div><label>Rate / unit ₹</label><input id="puRate" type="number" min="0" step=".01"></div></div><div class="row"><div><label>Amount paid ₹</label><input id="puPaid" type="number" min="0" step=".01" value="0"></div><div><label>Notes</label><input id="puNote"></div></div><button class="btn primary" onclick="addPurchase()">Save Purchase & Add Stock</button></div><div class="panelbox" style="margin-top:12px"><div id="purchaseTable"></div></div></section>
@@ -113,7 +128,7 @@ footer{text-align:center;color:#7b847b;font-size:10px;padding:25px}
 <footer>H V ROYAL SPICE • Royal Edition ERP • Keep regular backups • Verify tax & food compliance separately</footer>
 </main></div><div id="toast"></div>
 <script>
-const KEY='hvrs_royal_erp_v2',blank={products:[],customers:[],suppliers:[],sales:[],purchases:[],expenses:[],batches:[],payments:[],settings:{}};
+const KEY='hvrs_royal_erp_v2',blank={products:[],customers:[],suppliers:[],bills:[],sales:[],purchases:[],expenses:[],batches:[],payments:[],settings:{}};
 let db;try{db={...blank,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){db={...blank}}
 const $=id=>document.getElementById(id),fmt=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),today=new Date().toISOString().slice(0,10);
 ['saDate','puDate','exDate','batchDate','qDate','payDate','rTo'].forEach(id=>{if($(id))$(id).value=today});
@@ -153,7 +168,7 @@ function editRecord(type,id){
 function closeRecordEditor(){ $('recordModal').classList.remove('open');editingRecord=null }
 function stockEffect(type,record,sign){
  if(!record)return;
- if(type==='sales'&&!['Pending','Cancelled'].includes(record.status)){let p=db.products.find(x=>x.name===record.product);if(p)p.stock+=sign*Number(record.qty||0)}
+ if(type==='sales'&&!['Pending','Cancelled'].includes(record.status)){let p=db.products.find(x=>x.name===record.product);if(p)p.stock-=sign*Number(record.qty||0)}
  if(type==='purchases'){let p=db.products.find(x=>x.name===record.product);if(p)p.stock+=sign*Number(record.qty||0)}
  if(type==='batches'){let p=db.products.find(x=>x.name===record.product);if(p)p.stock+=sign*Number(record.outQty||0)}
 }
@@ -217,6 +232,7 @@ renderAll();
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="sync.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="billing.js"></script>
 <script src="native-tools.js"></script>
 <script src="defaults.js"></script>
 <script src="pdf.js"></script>
