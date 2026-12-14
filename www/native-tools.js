@@ -37,11 +37,6 @@
       if (q.style.display === 'none') return null;
       src = q;
       name = (document.getElementById('qNo').value || 'Quotation').replace(/[^\w-]+/g, '_');
-    } else if (panel.id === 'billing') {
-      const b = document.getElementById('billPreview');
-      if (!b || b.style.display === 'none') { alert('Pehla bill save karo ke Register ma thi View karo'); return null; }
-      src = b;
-      name = (b.dataset.no || 'Bill').replace(/[^\w-]+/g, '_');
     } else if (panel.id === 'reports') {
       src = document.getElementById('reportContent');
       name = 'HVRS-Report-' + new Date().toISOString().slice(0, 10);
